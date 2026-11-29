@@ -34,10 +34,10 @@ const SERVICES: { key: ServiceKind; label: string }[] = [
 ];
 
 const LEVEL_UI: Record<Level, { text: string; cls: string; glyph: string }> = {
-  none: { text: "Not flagged by this scenario", cls: "border-border text-text-dim", glyph: "○" },
-  info: { text: "Info", cls: "border-cyan/40 text-cyan", glyph: "ℹ" },
-  warning: { text: "Warning", cls: "border-warn/50 text-warn", glyph: "▲" },
-  critical: { text: "Critical", cls: "border-crit/50 text-crit", glyph: "✖" },
+  none: { text: "Not flagged by this scenario", cls: "bg-surface-2 text-text-dim", glyph: "○" },
+  info: { text: "Info", cls: "bg-surface-2 text-ink", glyph: "ℹ" },
+  warning: { text: "Warning", cls: "bg-amber text-ink", glyph: "▲" },
+  critical: { text: "Critical", cls: "bg-crit text-white", glyph: "✖" },
 };
 
 export default function Dashboard() {
@@ -59,7 +59,7 @@ export default function Dashboard() {
         right={health.status === "ready" ? <ModeBadge mode={health.data.mode} /> : undefined}
       />
 
-      <div className="grid gap-6 lg:grid-cols-12">
+      <div className="grid gap-[22.5px] lg:grid-cols-12">
         {/* Status hero */}
         <Panel className="lg:col-span-12" title="Current incident">
           {incidents.status === "loading" && <Loading />}
@@ -74,19 +74,19 @@ export default function Dashboard() {
                   <SeverityPill severity={selected.severity} />
                   <ModeBadge mode={selected.mode} />
                 </div>
-                <p className="mt-3 font-heading text-2xl font-semibold">{selected.title}</p>
+                <p className="mt-3 font-heading text-2xl tracking-[-0.04em]">{selected.title}</p>
                 <p className="mt-1 text-text-dim">{selected.summary}</p>
               </div>
               <div className="flex flex-wrap gap-2">
                 <Link
                   href="/investigation"
-                  className="inline-flex min-h-11 items-center rounded-btn border border-border px-4 text-sm hover:text-cyan"
+                  className="btn btn-ghost"
                 >
                   View timeline
                 </Link>
                 <Link
                   href="/decision-lab"
-                  className="glow-cyan inline-flex min-h-11 items-center rounded-btn bg-cyan px-4 text-sm font-semibold text-[#031018] active:scale-[0.97]"
+                  className="btn btn-primary"
                 >
                   Investigate in Decision Lab
                 </Link>
@@ -101,10 +101,10 @@ export default function Dashboard() {
             {SERVICES.map((s) => {
               const ui = LEVEL_UI[scene[s.key]];
               return (
-                <li key={s.key} data-reveal className="rounded-card border border-border bg-surface-2/70 p-4">
+                <li key={s.key} data-reveal className="rounded-[22.5px] bg-surface-2 p-[22.5px]">
                   <p className="font-medium">{s.label}</p>
                   <span
-                    className={`mt-2 inline-flex items-center gap-1.5 rounded-chip border px-2 py-0.5 font-mono text-[11px] ${ui.cls}`}
+                    className={`mt-2 inline-flex items-center gap-1.5 rounded-chip px-2.5 py-1 text-xs font-semibold ${ui.cls}`}
                   >
                     <span aria-hidden>{ui.glyph}</span>
                     {ui.text}
@@ -177,8 +177,8 @@ function IncidentList({ list, selectedId }: { list: IncidentSummary[]; selectedI
               type="button"
               aria-pressed={active}
               onClick={() => selectIncident(i)}
-              className={`w-full rounded-card border p-4 text-left transition-colors ${
-                active ? "border-cyan/60 bg-cyan/5" : "border-border bg-surface-2/60 hover:border-cyan/30"
+              className={`w-full rounded-[22.5px] border p-4 text-left transition-colors ${
+                active ? "border-ink bg-sage/30" : "border-border bg-surface-2/60 hover:border-ink/40"
               }`}
             >
               <span className="flex flex-wrap items-center justify-between gap-2">

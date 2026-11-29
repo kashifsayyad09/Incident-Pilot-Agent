@@ -27,7 +27,7 @@ export default function Reports() {
         description="Stored incident reports: Decider 2B decision, confirmed facts versus hypotheses, and advisory recovery steps. Every report is AI-generated and labelled with its data mode."
         right={health.status === "ready" ? <ModeBadge mode={health.data.mode} /> : undefined}
       />
-      <div className="grid gap-6 lg:grid-cols-12">
+      <div className="grid gap-[22.5px] lg:grid-cols-12">
         <Panel title="Investigation history" className="lg:col-span-4">
           {reports.status === "loading" && <Loading />}
           {reports.status === "error" && <ErrorBanner error={reports.error} />}
@@ -37,7 +37,7 @@ export default function Reports() {
               {bedrock && !bedrock.available && (
                 <UnavailableBanner title="Report generator unavailable" reason={bedrock.detail ?? "Not configured."} />
               )}
-              <Link className="text-cyan underline" href="/investigation">
+              <Link className="text-accent-deep underline" href="/investigation">
                 Run an investigation
               </Link>
             </div>
@@ -50,8 +50,8 @@ export default function Reports() {
                     type="button"
                     onClick={() => setPicked(r.id)}
                     aria-current={current?.id === r.id}
-                    className={`min-h-11 w-full rounded-card border p-3 text-left transition ${
-                      current?.id === r.id ? "border-cyan/60 bg-surface-2" : "border-border hover:border-cyan/40"
+                    className={`min-h-11 w-full rounded-[22.5px] border p-3 text-left transition ${
+                      current?.id === r.id ? "border-ink bg-surface-2" : "border-border hover:border-ink/40"
                     }`}
                   >
                     <span className="block text-sm font-semibold">{r.incident.title}</span>
@@ -73,14 +73,14 @@ export default function Reports() {
               <div className="flex gap-2">
                 <button
                   type="button"
-                  className="min-h-11 rounded-btn border border-border px-3 text-sm hover:text-cyan"
+                  className="btn btn-ghost"
                   onClick={() => downloadText(`${current.id}.json`, JSON.stringify(current, null, 2), "application/json")}
                 >
                   Export JSON
                 </button>
                 <button
                   type="button"
-                  className="min-h-11 rounded-btn border border-border px-3 text-sm hover:text-cyan"
+                  className="btn btn-ghost"
                   onClick={() => downloadText(`${current.id}.md`, reportToMarkdown(current), "text/markdown")}
                 >
                   Export Markdown

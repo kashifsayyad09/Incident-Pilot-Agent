@@ -63,7 +63,7 @@ export default function DecisionLab() {
         description="Pick an incident, then ask Strands Decider 2B which diagnostic tool to run next. Only real model output is shown."
         right={incidents.status === "ready" ? <ModeBadge mode={incidents.data.mode} /> : undefined}
       />
-      <div className="grid gap-6 lg:grid-cols-12">
+      <div className="grid gap-[22.5px] lg:grid-cols-12">
         <Panel title="1 · Select incident" className="lg:col-span-5">
           {incidents.status === "loading" && <Loading />}
           {incidents.status === "error" && <ErrorBanner error={incidents.error} />}
@@ -77,14 +77,14 @@ export default function DecisionLab() {
                 {list.map((i) => (
                   <li key={i.id}>
                     <label
-                      className={`flex min-h-11 cursor-pointer items-start gap-3 rounded-card border p-3 ${
-                        i.id === selectedId ? "border-cyan/60 bg-cyan/5" : "border-border hover:bg-surface-2"
+                      className={`flex min-h-11 cursor-pointer items-start gap-3 rounded-[22.5px] border p-3 ${
+                        i.id === selectedId ? "border-ink bg-sage/30" : "border-border hover:bg-surface-2"
                       }`}
                     >
                       <input
                         type="radio"
                         name="incident"
-                        className="mt-1 accent-cyan"
+                        className="mt-1 accent-ink"
                         checked={i.id === selectedId}
                         onChange={() => {
                           selectIncident(i);
@@ -127,7 +127,7 @@ export default function DecisionLab() {
                     {decider.data.options.map((o) => (
                       <li
                         key={o}
-                        className="rounded-chip border border-border px-2 py-1 font-mono text-xs text-text-dim"
+                        className="rounded-chip bg-surface-2 px-2.5 py-1 font-mono text-xs text-text-dim"
                       >
                         {o}
                       </li>
@@ -142,7 +142,7 @@ export default function DecisionLab() {
                   type="button"
                   onClick={trigger}
                   disabled={!selected || run.status === "running"}
-                  className="inline-flex min-h-11 items-center rounded-btn bg-cyan px-5 font-semibold text-[#031018] transition-transform active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="btn btn-primary"
                 >
                   {run.status === "running" ? "Running…" : "Run Decider 2B inference"}
                 </button>
@@ -173,9 +173,9 @@ export default function DecisionLab() {
               ["Decide", "Decider 2B selects one and reports confidence"],
               ["Gate", "Below the threshold: collect evidence or ask a human"],
             ].map(([t, d], i) => (
-              <li key={t} className="rounded-card border border-border bg-surface-2/60 p-3">
+              <li key={t} className="rounded-[22.5px] bg-surface-2 p-3">
                 <span className="font-mono text-xs text-text-faint">0{i + 1}</span>
-                <p className="font-semibold text-indigo">{t}</p>
+                <p className="font-semibold text-decider">{t}</p>
                 <p className="mt-1">{d}</p>
               </li>
             ))}
@@ -191,9 +191,9 @@ export default function DecisionLab() {
 }
 
 const OUTCOME_UI: Record<DecisionResult["outcome"], { label: string; cls: string; glyph: string }> = {
-  tool_selected: { label: "Tool selected", cls: "border-ok/50 text-ok", glyph: "●" },
-  evidence_requested: { label: "Collect more evidence", cls: "border-warn/50 text-warn", glyph: "▲" },
-  human_review: { label: "Human review needed", cls: "border-crit/50 text-crit", glyph: "✖" },
+  tool_selected: { label: "Tool selected", cls: "bg-sage text-ink", glyph: "●" },
+  evidence_requested: { label: "Collect more evidence", cls: "bg-amber text-ink", glyph: "▲" },
+  human_review: { label: "Human review needed", cls: "bg-crit text-white", glyph: "✖" },
 };
 
 function ResultView({ result }: { result: DecisionResult }) {
@@ -202,7 +202,7 @@ function ResultView({ result }: { result: DecisionResult }) {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center gap-2">
         <span
-          className={`inline-flex items-center gap-1.5 rounded-chip border px-2 py-0.5 font-mono text-[11px] ${o.cls}`}
+          className={`inline-flex items-center gap-1.5 rounded-chip px-2.5 py-1 text-xs font-semibold ${o.cls}`}
         >
           <span aria-hidden>{o.glyph}</span>
           {o.label}
@@ -240,7 +240,7 @@ function ResultView({ result }: { result: DecisionResult }) {
           selected={result.selected}
         />
       </div>
-      <details className="rounded-card border border-border bg-surface-2/50 p-3">
+      <details className="rounded-[22.5px] bg-surface-2 p-3">
         <summary className="min-h-6 cursor-pointer text-sm text-text-dim">
           Input state sent to the model
         </summary>

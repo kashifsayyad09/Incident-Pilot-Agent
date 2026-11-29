@@ -21,17 +21,17 @@ import {
 } from "@/components/ui";
 
 const STEPS = [
-  { key: "state", label: "Input state", note: "Evidence snapshot for the incident.", component: "aws_diagnostics", tone: "text-cyan", border: "border-cyan/40" },
-  { key: "decision", label: "Decider 2B selection", note: "Typed question, options, selected option, confidence and latency.", component: "decider_2b", tone: "text-indigo", border: "border-indigo/50" },
-  { key: "tool", label: "Diagnostic tool", note: "Read-only CloudWatch, ALB, EC2 or RDS call.", component: "aws_diagnostics", tone: "text-cyan", border: "border-cyan/40" },
-  { key: "analysis", label: "Bedrock analysis", note: "Confirmed facts vs hypotheses and advisory recovery steps.", component: "bedrock_agent", tone: "text-violet", border: "border-violet/50" },
+  { key: "state", label: "Input state", note: "Evidence snapshot for the incident.", component: "aws_diagnostics", tone: "text-accent-deep", border: "border-accent" },
+  { key: "decision", label: "Decider 2B selection", note: "Typed question, options, selected option, confidence and latency.", component: "decider_2b", tone: "text-decider", border: "border-decider" },
+  { key: "tool", label: "Diagnostic tool", note: "Read-only CloudWatch, ALB, EC2 or RDS call.", component: "aws_diagnostics", tone: "text-accent-deep", border: "border-accent" },
+  { key: "analysis", label: "Bedrock analysis", note: "Confirmed facts vs hypotheses and advisory recovery steps.", component: "bedrock_agent", tone: "text-bedrock", border: "border-bedrock" },
 ] as const;
 
 function OutcomePill({ ok, label }: { ok: boolean; label: string }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-chip border px-2 py-0.5 font-mono text-[11px] ${
-        ok ? "border-ok/50 text-ok" : "border-warn/50 text-warn"
+      className={`inline-flex items-center gap-1.5 rounded-chip px-2.5 py-1 text-xs font-semibold ${
+        ok ? "bg-sage text-ink" : "bg-amber text-ink"
       }`}
     >
       <span aria-hidden>{ok ? "✓" : "▲"}</span>
@@ -136,7 +136,7 @@ export default function Investigation() {
         right={selected ? <ModeBadge mode={selected.mode} /> : undefined}
       />
 
-      <div className="grid gap-6 lg:grid-cols-12">
+      <div className="grid gap-[22.5px] lg:grid-cols-12">
         <Panel title="Incident summary" className="lg:col-span-4">
           {incidents.status === "loading" && <Loading />}
           {incidents.status === "error" && <ErrorBanner error={incidents.error} />}
@@ -146,14 +146,14 @@ export default function Investigation() {
           {selected && (
             <div className="space-y-3">
               <SeverityPill severity={selected.severity} />
-              <p className="font-heading text-xl font-semibold">{selected.title}</p>
+              <p className="font-heading text-2xl tracking-[-0.04em]">{selected.title}</p>
               <p className="text-sm text-text-dim">{selected.summary}</p>
               <p className="font-mono text-xs text-text-faint">
                 {selected.id} · {selected.affected_services.join(", ")}
               </p>
               <p className="text-sm text-text-dim">
                 Change the incident on the{" "}
-                <Link className="text-cyan underline" href="/dashboard">
+                <Link className="text-accent-deep underline" href="/dashboard">
                   dashboard
                 </Link>
                 .
@@ -173,7 +173,7 @@ export default function Investigation() {
               <div
                 ref={line}
                 aria-hidden
-                className="absolute bottom-3 left-[11px] top-3 w-px bg-gradient-to-b from-cyan via-indigo to-violet"
+                className="absolute bottom-3 left-[11px] top-3 w-px bg-gradient-to-b from-accent via-decider to-bedrock"
               />
               <ol className="space-y-4">
                 {STEPS.map((s, i) => {
@@ -188,7 +188,7 @@ export default function Investigation() {
                       >
                         {i + 1}
                       </span>
-                      <div className={`rounded-card border bg-surface-2/60 p-4 ${s.border}`}>
+                      <div className={`rounded-[22.5px] border-l-4 bg-surface-2 p-[22.5px] ${s.border}`}>
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <h3 className={`font-semibold ${s.tone}`}>{s.label}</h3>
                           {outcome ? (
@@ -212,7 +212,7 @@ export default function Investigation() {
                               {decider.data.options.map((o) => (
                                 <li
                                   key={o}
-                                  className="rounded-chip border border-border px-2 py-1 font-mono text-[11px] text-text-dim"
+                                  className="rounded-chip bg-surface-2 px-2 py-1 font-mono text-xs text-text-dim"
                                 >
                                   {o}
                                 </li>
@@ -229,7 +229,7 @@ export default function Investigation() {
           )}
           <p className="mt-6 text-sm text-text-dim">
             Try the decision step directly in the{" "}
-            <Link className="text-cyan underline" href="/decision-lab">
+            <Link className="text-accent-deep underline" href="/decision-lab">
               Decision Lab
             </Link>
             .
@@ -248,7 +248,7 @@ export default function Investigation() {
             type="button"
             onClick={runInvestigation}
             disabled={!selected || run.status === "running"}
-            className="min-h-11 rounded-btn bg-cyan px-5 font-semibold text-[#031018] transition active:scale-[0.97] disabled:opacity-50"
+            className="btn btn-primary"
           >
             {run.status === "running" ? "Investigating…" : "Run full investigation"}
           </button>
@@ -257,7 +257,7 @@ export default function Investigation() {
               type="checkbox"
               checked={useDecider}
               onChange={(e) => setUseDecider(e.target.checked)}
-              className="h-4 w-4 accent-cyan"
+              className="h-4 w-4 accent-ink"
             />
             Use Decider 2B (uncheck for Bedrock analysis only)
           </label>

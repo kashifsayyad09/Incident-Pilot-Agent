@@ -9,13 +9,14 @@ import type { ServiceKind } from "@/lib/types";
 const N = 40;
 const PULSES = 40;
 const NAMED: Record<ServiceKind, number> = { alb: 3, ec2: 12, rds: 24, cloudwatch: 33 };
-// Indigo = Decider 2B (design.md): the service its selected diagnostic points at.
-const FOCUS_COLOR = "#6366f1";
+// Slate = Decider 2B (design.md): the service its selected diagnostic points at.
+// Light canvas: normal blending with deeper graphic colours (additive blending vanishes on cream).
+const FOCUS_COLOR = "#313b40";
 const LEVEL_COLOR: Record<Level, string> = {
-  none: "#00d8ff",
-  info: "#00d8ff",
-  warning: "#f59e0b",
-  critical: "#ef4444",
+  none: "#6f9150",
+  info: "#6f9150",
+  warning: "#d98a00",
+  critical: "#b0281c",
 };
 
 function mulberry32(seed: number) {
@@ -152,7 +153,7 @@ function Graph({ animate, particleCount }: { animate: boolean; particleCount: nu
       dummy.updateMatrix();
       n.setMatrixAt(i, dummy.matrix);
       if (svc) tmpColor.set(svc === focus ? FOCUS_COLOR : LEVEL_COLOR[scene[svc]]);
-      else tmpColor.set("#00d8ff").multiplyScalar(0.4);
+      else tmpColor.set("#c3bcbb");
       n.setColorAt(i, tmpColor);
     }
     n.instanceMatrix.needsUpdate = true;
@@ -204,9 +205,8 @@ function Graph({ animate, particleCount }: { animate: boolean; particleCount: nu
         <sphereGeometry args={[0.2, 12, 12]} />
         <meshBasicMaterial
           transparent
-          opacity={0.3}
+          opacity={0.22}
           depthWrite={false}
-          blending={THREE.AdditiveBlending}
           toneMapped={false}
         />
       </instancedMesh>
@@ -214,25 +214,24 @@ function Graph({ animate, particleCount }: { animate: boolean; particleCount: nu
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[g.edgePositions, 3]} />
         </bufferGeometry>
-        <lineBasicMaterial color="#6366f1" transparent opacity={0.4} />
+        <lineBasicMaterial color="#241f21" transparent opacity={0.16} />
       </lineSegments>
       <points ref={pulsePoints}>
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[pulseData.pos, 3]} />
         </bufferGeometry>
         <pointsMaterial
-          color="#00d8ff"
+          color="#f76c46"
           size={0.16}
           transparent
           depthWrite={false}
-          blending={THREE.AdditiveBlending}
         />
       </points>
       <points>
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[particles, 3]} />
         </bufferGeometry>
-        <pointsMaterial color="#8b5cf6" size={0.045} transparent opacity={0.6} depthWrite={false} />
+        <pointsMaterial color="#313b40" size={0.045} transparent opacity={0.3} depthWrite={false} />
       </points>
     </group>
   );
@@ -260,7 +259,7 @@ export default function Scene3D({
         });
       }}
     >
-      <fog attach="fog" args={["#060b16", 9, 20]} />
+      <fog attach="fog" args={["#f2efea", 9, 20]} />
       <Graph animate={animate} particleCount={mobile ? 350 : 800} />
     </Canvas>
   );

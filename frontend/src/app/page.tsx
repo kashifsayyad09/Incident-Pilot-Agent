@@ -10,35 +10,35 @@ const STAGES = [
   {
     id: "incident",
     label: "Incident",
-    tone: "text-cyan",
+    tone: "text-accent-deep",
     title: "Structured incident state",
     body: "HTTP 5xx rate, load balancer health, EC2 CPU, RDS connections, CloudWatch alarms and relevant log lines are packaged into one typed state object.",
   },
   {
     id: "decider",
     label: "Decider 2B",
-    tone: "text-indigo",
+    tone: "text-decider",
     title: "One meaningful decision",
     body: "Strands Decider 2B receives a typed question and picks the next diagnostic tool from five options. Its confidence is passed through unmodified. Below the threshold, the agent collects more evidence or asks a human.",
   },
   {
     id: "tool",
     label: "Diagnostic tool",
-    tone: "text-cyan",
+    tone: "text-accent-deep",
     title: "Read-only AWS diagnostics",
     body: "The chosen tool queries CloudWatch, ALB target health, EC2 or RDS using scoped read-only IAM permissions. Nothing is restarted, scaled or deleted.",
   },
   {
     id: "bedrock",
     label: "Bedrock",
-    tone: "text-violet",
+    tone: "text-bedrock",
     title: "Grounded analysis",
     body: "Amazon Bedrock, through the Strands Agents SDK, separates confirmed facts from hypotheses and drafts advisory recovery steps from the evidence collected.",
   },
   {
     id: "report",
     label: "Report",
-    tone: "text-cyan",
+    tone: "text-accent-deep",
     title: "Structured incident report",
     body: "Root-cause hypotheses, impact, recommended actions and the full decision trail, clearly labeled Simulation or Live AWS.",
   },
@@ -71,10 +71,8 @@ export default function Landing() {
       const mm = gsap.matchMedia();
       mm.add(MM_FULL, () => {
         const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-        tl.from("[data-hero-eyebrow]", { autoAlpha: 0, y: 12, duration: 0.5 })
-          .from("[data-hero-word]", { yPercent: 110, autoAlpha: 0, duration: 0.9, stagger: 0.12 }, "-=0.2")
-          .from("[data-hero-sub]", { autoAlpha: 0, y: 16, duration: 0.6 }, "-=0.4")
-          .from("[data-hero-copy]", { autoAlpha: 0, y: 16, duration: 0.6 }, "-=0.4")
+        tl.from("[data-hero-line]", { yPercent: 105, duration: 1, stagger: 0.12 })
+          .from("[data-hero-copy]", { autoAlpha: 0, y: 16, duration: 0.6 }, "-=0.5")
           .from("[data-hero-cta]", { autoAlpha: 0, y: 12, duration: 0.5, stagger: 0.1 }, "-=0.3")
           .from("[data-hero-preview]", { autoAlpha: 0, y: 40, duration: 0.9 }, "-=0.5")
           .from("[data-preview-step]", { autoAlpha: 0, x: -12, duration: 0.45, stagger: 0.12 }, "-=0.4");
@@ -89,64 +87,36 @@ export default function Landing() {
             scrollTrigger: { trigger: el, start: "top 82%", once: true },
           });
         });
-
-        // Gentle float on three feature cards only (not everything, not forever on all).
-        gsap.to("[data-float]", {
-          y: -6,
-          duration: 2.4,
-          ease: "sine.inOut",
-          yoyo: true,
-          repeat: -1,
-          stagger: 0.4,
-        });
-
       });
     },
     { scope: root },
   );
 
   return (
-    <div ref={root} className="mx-auto max-w-[1440px] space-y-28 px-4 pb-24 pt-32 md:px-8 md:pt-40">
+    <div ref={root} className="space-y-[90px] pb-[45px] pt-[67.5px] md:space-y-[135px] md:pt-[112px]">
       {/* HERO */}
-      <section aria-labelledby="hero-title" className="grid items-center gap-12 lg:grid-cols-[1.15fr_1fr]">
+      <section aria-labelledby="hero-title" className="grid items-end gap-[45px] lg:grid-cols-[1.25fr_1fr]">
         <div>
-          <p data-hero-eyebrow className="font-mono text-xs uppercase tracking-widest text-cyan">
-            AWS Strands Decider Agent Hackathon · Tool Selection
-          </p>
-          <h1
-            id="hero-title"
-            className="mt-5 text-[clamp(3rem,9vw,6rem)] font-bold leading-[1.02]"
-            aria-label="IncidentPilot AI"
-          >
-            {["Incident", "Pilot", "AI"].map((w, i) => (
-              <span key={w} className="mr-[0.25em] inline-block overflow-hidden align-bottom" aria-hidden>
-                <span data-hero-word className={`inline-block ${i === 1 ? "text-cyan" : ""}`}>
-                  {w}
+          <h1 id="hero-title" className="h-display">
+            {["From cloud chaos", "to clarity."].map((line) => (
+              <span key={line} className="block overflow-hidden pb-[0.08em]">
+                <span data-hero-line className="block">
+                  {line}
                 </span>
               </span>
             ))}
           </h1>
-          <p data-hero-sub className="mt-4 font-heading text-2xl text-text-dim md:text-3xl">
-            From Cloud Chaos to Clarity.
+          <p data-hero-copy className="mt-[22.5px] max-w-xl text-lg text-text-dim">
+            IncidentPilot investigates AWS incidents without touching anything.{" "}
+            <strong className="font-semibold text-decider">Strands Decider 2B</strong> picks which diagnostic to
+            run next, and <strong className="font-semibold text-bedrock">Amazon Bedrock</strong> explains the
+            evidence it finds.
           </p>
-          <p data-hero-copy className="mt-6 max-w-xl text-text-dim">
-            An incident-response agent for AWS. <strong className="text-indigo">Strands Decider 2B</strong>{" "}
-            decides which diagnostic tool to run next. <strong className="text-violet">Amazon Bedrock</strong>{" "}
-            explains the evidence. Everything stays read-only and advisory.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              data-hero-cta
-              href="/dashboard"
-              className="glow-cyan inline-flex min-h-12 items-center rounded-btn bg-cyan px-6 font-semibold text-[#031018] transition-transform hover:-translate-y-0.5 active:scale-[0.97]"
-            >
-              Launch Command Center
+          <div className="mt-[45px] flex flex-wrap gap-3">
+            <Link data-hero-cta href="/decision-lab" className="btn btn-primary">
+              Open Decision Lab
             </Link>
-            <a
-              data-hero-cta
-              href={REPO}
-              className="inline-flex min-h-12 items-center rounded-btn border border-border px-6 text-text-dim transition-colors hover:border-cyan/50 hover:text-cyan"
-            >
+            <a data-hero-cta href={REPO} className="btn btn-ghost">
               View on GitHub
             </a>
           </div>
@@ -155,38 +125,39 @@ export default function Landing() {
         <aside
           data-hero-preview
           aria-label="Pipeline preview (layout only, no live data)"
-          className="glass rounded-hero p-5"
+          className="rounded-[30px] bg-surface p-[22.5px] shadow-[var(--shadow-deep)] md:rounded-[60px] md:p-[45px]"
         >
-          <p className="font-mono text-[11px] uppercase tracking-widest text-text-faint">
-            Pipeline preview · layout only
-          </p>
-          <ol className="mt-4 space-y-3">
+          <h2 className="t-4">The path of one incident</h2>
+          <ol className="mt-[22.5px] space-y-2">
             {STAGES.map((s, i) => (
               <li
                 key={s.id}
                 data-preview-step
-                className="flex items-center gap-3 rounded-card border border-border bg-surface-2/60 px-3 py-3"
+                className="flex items-center gap-4 rounded-[15px] bg-surface-2 px-4 py-3"
               >
-                <span className="font-mono text-xs text-text-faint">0{i + 1}</span>
+                <span className="tabular w-5 font-heading text-xl text-text-dim">{i + 1}</span>
                 <span className={`font-medium ${s.tone}`}>{s.label}</span>
               </li>
             ))}
           </ol>
-          <p className="mt-4 text-xs text-text-faint">
-            The live version of this path runs in the Decision Lab.
+          <p className="mt-[22.5px] text-sm text-text-dim">
+            Layout only. The live version of this path runs in the Decision Lab.
           </p>
         </aside>
       </section>
 
-      {/* ARCHITECTURE */}
+      {/* PIPELINE */}
       <section aria-labelledby="arch" data-scroll>
-        <h2 id="arch" data-item className="text-3xl font-semibold md:text-4xl">
-          One pipeline, end to end
+        <h2 id="arch" data-item className="t-2 max-w-3xl">
+          One pipeline, from alarm to report
         </h2>
-        <p data-item className="mt-3 max-w-2xl text-text-dim">
-          Select a stage to see what happens there.
+        <p data-item className="mt-4 max-w-xl text-lg text-text-dim">
+          Pick a stage to see what happens there.
         </p>
-        <div data-item className="mt-8 glass rounded-hero p-4 md:p-6">
+        <div
+          data-item
+          className="mt-[45px] rounded-[30px] bg-surface p-[22.5px] md:rounded-[60px] md:p-[67.5px]"
+        >
           <div role="tablist" aria-label="Pipeline stages" className="flex flex-wrap gap-2">
             {STAGES.map((s) => (
               <button
@@ -196,23 +167,21 @@ export default function Landing() {
                 aria-selected={stage === s.id}
                 aria-controls="stage-panel"
                 onClick={() => setStage(s.id)}
-                className={`min-h-11 rounded-btn border px-4 text-sm transition-colors ${
-                  stage === s.id
-                    ? "border-cyan/60 bg-cyan/10 text-cyan"
-                    : "border-border text-text-dim hover:text-text"
+                className={`min-h-11 rounded-btn px-5 text-[15px] transition-colors ${
+                  stage === s.id ? "bg-ink text-bg" : "bg-surface-2 text-ink hover:bg-sage"
                 }`}
               >
                 {s.label}
               </button>
             ))}
           </div>
-          <div id="stage-panel" role="tabpanel" aria-labelledby={`tab-${current.id}`} className="mt-6 min-h-36">
-            <h3 className={`text-xl font-semibold ${current.tone}`}>{current.title}</h3>
-            <p className="mt-2 max-w-3xl text-text-dim">{current.body}</p>
+          <div id="stage-panel" role="tabpanel" aria-labelledby={`tab-${current.id}`} className="mt-[45px] min-h-40">
+            <h3 className={`t-3 ${current.tone}`}>{current.title}</h3>
+            <p className="mt-4 max-w-2xl text-lg text-text-dim">{current.body}</p>
             {current.id === "decider" && (
-              <ul className="mt-4 flex flex-wrap gap-2" aria-label="Decision options">
+              <ul className="mt-[22.5px] flex flex-wrap gap-2" aria-label="Decision options">
                 {OPTIONS.map((o) => (
-                  <li key={o} className="rounded-chip border border-indigo/40 px-2 py-1 font-mono text-xs text-text-dim">
+                  <li key={o} className="rounded-chip bg-slate px-3 py-1.5 font-mono text-xs text-bg">
                     {o}
                   </li>
                 ))}
@@ -224,19 +193,15 @@ export default function Landing() {
 
       {/* FEATURES */}
       <section aria-labelledby="features" data-scroll>
-        <h2 id="features" data-item className="text-3xl font-semibold md:text-4xl">
+        <h2 id="features" data-item className="t-2 max-w-3xl">
           Built to be trusted at 3 a.m.
         </h2>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURES.map((f, i) => (
+        <ul className="mt-[45px] grid gap-[22.5px] sm:grid-cols-2 lg:grid-cols-3">
+          {FEATURES.map((f) => (
             <li key={f.t} data-item>
-              {/* Float lives on the inner wrapper so it never fights the li's reveal tween. */}
-              <div
-                {...(i < 3 ? { "data-float": true } : {})}
-                className="glass h-full rounded-card p-5 transition-colors hover:border-cyan/40"
-              >
-                <h3 className="text-lg font-semibold">{f.t}</h3>
-                <p className="mt-2 text-sm text-text-dim">{f.d}</p>
+              <div className="card h-full p-[22.5px] md:p-[30px]">
+                <h3 className="t-4">{f.t}</h3>
+                <p className="mt-3 text-text-dim">{f.d}</p>
               </div>
             </li>
           ))}
@@ -244,25 +209,23 @@ export default function Landing() {
       </section>
 
       {/* CTA */}
-      <section data-scroll className="glass rounded-hero p-8 text-center md:p-14" aria-labelledby="cta">
-        <h2 id="cta" data-item className="text-3xl font-semibold md:text-4xl">
+      <section
+        data-scroll
+        className="rounded-[30px] bg-accent p-[30px] md:rounded-[60px] md:p-[90px]"
+        aria-labelledby="cta"
+      >
+        <h2 id="cta" data-item className="t-1 max-w-3xl">
           See the decision, not just the dashboard.
         </h2>
-        <p data-item className="mx-auto mt-3 max-w-xl text-text-dim">
-          Open the command center and walk an incident through the Decision Lab.
+        <p data-item className="mt-4 max-w-xl text-lg">
+          Walk an incident through the Decision Lab and read exactly why a tool was chosen.
         </p>
-        <div data-item className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link
-            href="/decision-lab"
-            className="glow-cyan inline-flex min-h-12 items-center rounded-btn bg-cyan px-6 font-semibold text-[#031018] active:scale-[0.97]"
-          >
+        <div data-item className="mt-[45px] flex flex-wrap gap-3">
+          <Link href="/decision-lab" className="btn bg-ink text-bg hover:bg-slate">
             Open Decision Lab
           </Link>
-          <Link
-            href="/dashboard"
-            className="inline-flex min-h-12 items-center rounded-btn border border-border px-6 text-text-dim hover:text-cyan"
-          >
-            Operations Dashboard
+          <Link href="/dashboard" className="btn border border-ink text-ink hover:bg-ink/10">
+            Operations dashboard
           </Link>
         </div>
       </section>

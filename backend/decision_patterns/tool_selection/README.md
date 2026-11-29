@@ -94,7 +94,7 @@ Response: `answers[name] = {type, choice, probabilities, confidence}`, plus `mod
 `ToolSelectionPattern.decide()` is synchronous and side-effect free, so it can be called
 from a Strands `before_tool_call` intervention to gate or redirect a tool call (the
 upstream `strands-decider` repo ships an `examples/strands/` intervention to follow).
-IncidentPilot's own agent integration lands in Phase 3.
+IncidentPilot uses it in `backend/app/decision_service.py` to pick the next diagnostic (see `agent/workflow.py`).
 
 ## Tests
 

@@ -13,8 +13,8 @@ const REPO = "https://github.com/kashifsayyad09/Incident-Pilot-Agent";
 
 function Logo() {
   return (
-    <Link href="/" className="font-heading text-lg font-bold tracking-tight">
-      Incident<span className="text-cyan">Pilot</span> AI
+    <Link href="/" className="font-heading text-2xl tracking-[-0.04em]">
+      IncidentPilot
     </Link>
   );
 }
@@ -25,8 +25,8 @@ function StatusCluster() {
     <div className="flex items-center gap-3" aria-live="polite">
       {health.status === "ready" && <ModeBadge mode={health.data.mode} />}
       {health.status === "error" && (
-        <span className="rounded-full border border-crit/50 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-crit">
-          ✖ API offline
+        <span className="inline-flex items-center gap-2 rounded-full bg-crit px-3 py-1 text-sm font-medium text-white">
+          <span aria-hidden>✖</span> API offline
         </span>
       )}
     </div>
@@ -35,44 +35,32 @@ function StatusCluster() {
 
 function Footer() {
   return (
-    <footer className="border-t border-border py-6 text-center text-sm text-text-faint">
-      IncidentPilot AI · AWS Strands Decider Agent Hackathon ·{" "}
-      <a className="text-text-dim underline hover:text-cyan" href={REPO}>
-        GitHub
-      </a>
+    <footer className="mx-[16px] mb-[16px] mt-[45px] rounded-[30px] bg-ink px-[22.5px] py-[45px] text-bg md:mx-[36px] md:rounded-[60px] md:px-[67.5px]">
+      <div className="mx-auto flex max-w-[1344px] flex-wrap items-end justify-between gap-[22.5px]">
+        <div>
+          <p className="font-heading text-4xl tracking-[-0.04em] text-lime">IncidentPilot</p>
+          <p className="mt-2 max-w-sm text-bg/80">
+            Read-only AWS incident investigation. Advisory output only — a person decides what to do.
+          </p>
+        </div>
+        <p className="text-sm text-bg/80">
+          Built for the AWS Strands Decider Agent Hackathon.{" "}
+          <a className="text-lime underline underline-offset-4" href={REPO}>
+            Source on GitHub
+          </a>
+        </p>
+      </div>
     </footer>
   );
 }
 
-function Sidebar({ pathname }: { pathname: string }) {
-  const root = useRef<HTMLElement>(null);
+/** Floating pill navigation (desktop). A single ink indicator slides to the active link. */
+function TopNav({ pathname }: { pathname: string }) {
   const list = useRef<HTMLUListElement>(null);
   const indicator = useRef<HTMLSpanElement>(null);
 
-  // Entrance: once per browser session.
   useGSAP(
     () => {
-      let seen = false;
-      try {
-        seen = sessionStorage.getItem("ip-sidebar") === "1";
-        sessionStorage.setItem("ip-sidebar", "1");
-      } catch {
-        /* storage unavailable */
-      }
-      if (seen) return;
-      const mm = gsap.matchMedia();
-      mm.add(MM_FULL, () => {
-        gsap.from(root.current, { x: -24, autoAlpha: 0, duration: 0.6, ease: "power3.out" });
-        gsap.from("[data-nav-item]", { x: -12, autoAlpha: 0, stagger: 0.06, delay: 0.2, duration: 0.4 });
-      });
-    },
-    { scope: root },
-  );
-
-  // Animated active-state indicator.
-  useGSAP(
-    () => {
-      // Measure the <li>: offsetParent of the <a> can be the transformed <li> during the entrance.
       const active = list.current
         ?.querySelector<HTMLElement>('[aria-current="page"]')
         ?.closest<HTMLElement>("li");
@@ -85,58 +73,44 @@ function Sidebar({ pathname }: { pathname: string }) {
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       gsap.to(ind, {
         autoAlpha: 1,
-        y: active.offsetTop,
-        height: active.offsetHeight,
-        duration: reduce ? 0 : 0.35,
-        ease: "power2.inOut",
+        x: active.offsetLeft,
+        width: active.offsetWidth,
+        duration: reduce ? 0 : 0.45,
+        ease: "power3.out",
       });
     },
-    { dependencies: [pathname], scope: root },
+    { dependencies: [pathname], scope: list },
   );
 
   return (
-    <aside
-      ref={root}
-      className="glass fixed inset-y-0 left-0 z-30 hidden w-60 flex-col border-r border-border md:flex"
-    >
-      <div className="px-5 py-5">
-        <Logo />
-      </div>
-      <nav aria-label="Primary" className="flex-1 px-3">
-        <ul ref={list} className="relative space-y-1">
-          <span
-            ref={indicator}
-            aria-hidden
-            className="pointer-events-none absolute left-0 top-0 w-full rounded-btn bg-cyan/10 opacity-0 ring-1 ring-cyan/30"
-          />
-          {NAV_ITEMS.map((item) => {
-            const active = isActive(pathname, item.href);
-            return (
-              <li key={item.href} data-nav-item>
-                <Link
-                  href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  className={`relative flex min-h-11 items-center gap-3 rounded-btn px-3 text-sm transition-colors ${
-                    active ? "text-cyan" : "text-text-dim hover:text-text"
-                  }`}
-                >
-                  <span aria-hidden className="w-4 text-center">
-                    {item.glyph}
-                  </span>
-                  {item.label}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
-      <div className="border-t border-border p-4 text-xs text-text-faint">
-        <a className="hover:text-cyan" href={REPO}>
-          github.com/kashifsayyad09
-        </a>
-        <p className="mt-1">Read-only · advisory</p>
-      </div>
-    </aside>
+    <nav aria-label="Primary" className="hidden md:block">
+      <ul
+        ref={list}
+        className="relative flex items-center rounded-full bg-surface p-1.5 shadow-[var(--shadow-high)]"
+      >
+        <span
+          ref={indicator}
+          aria-hidden
+          className="pointer-events-none absolute bottom-1.5 left-0 top-1.5 rounded-full bg-ink opacity-0"
+        />
+        {NAV_ITEMS.map((item) => {
+          const active = isActive(pathname, item.href);
+          return (
+            <li key={item.href} className="relative">
+              <Link
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={`flex min-h-11 items-center rounded-full px-[18px] text-[15px] transition-colors ${
+                  active ? "text-bg" : "text-ink hover:text-accent-deep"
+                }`}
+              >
+                {item.label}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 }
 
@@ -144,7 +118,7 @@ function MobileTabs({ pathname }: { pathname: string }) {
   return (
     <nav
       aria-label="Primary"
-      className="glass fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-border md:hidden"
+      className="fixed inset-x-3 bottom-3 z-30 grid grid-cols-5 rounded-full bg-surface p-1.5 shadow-[var(--shadow-high)] md:hidden"
     >
       {NAV_ITEMS.map((item) => {
         const active = isActive(pathname, item.href);
@@ -153,14 +127,11 @@ function MobileTabs({ pathname }: { pathname: string }) {
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className={`flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] ${
-              active ? "text-cyan" : "text-text-dim"
+            className={`flex min-h-12 items-center justify-center whitespace-nowrap rounded-full px-0.5 text-[11px] ${
+              active ? "bg-ink text-bg" : "text-ink"
             }`}
           >
-            <span aria-hidden className="text-base leading-none">
-              {item.glyph}
-            </span>
-            {item.label.split(" ")[0]}
+            {item.short}
           </Link>
         );
       })}
@@ -170,56 +141,51 @@ function MobileTabs({ pathname }: { pathname: string }) {
 
 export default function Shell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const landing = pathname === "/";
+  const root = useRef<HTMLDivElement>(null);
 
-  if (pathname === "/") {
-    return (
-      <>
-        <header className="absolute inset-x-0 top-0 z-20">
-          <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-4 md:px-8">
-            <Logo />
-            <nav aria-label="Primary">
-              <ul className="flex items-center gap-1">
-                {NAV_ITEMS.slice(1).map((item) => (
-                  <li key={item.href} className="hidden md:block">
-                    <Link
-                      href={item.href}
-                      className="inline-flex min-h-11 items-center rounded-btn px-3 text-sm text-text-dim hover:text-text"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-                <li>
-                  <Link
-                    href="/dashboard"
-                    className="inline-flex min-h-11 items-center rounded-btn border border-cyan/40 px-4 text-sm font-medium text-cyan hover:bg-cyan/10"
-                  >
-                    Launch
-                  </Link>
-                </li>
-              </ul>
-            </nav>
-          </div>
-        </header>
-        <main id="main">{children}</main>
-        <Footer />
-      </>
-    );
-  }
+  // Header entrance, once per browser session.
+  useGSAP(
+    () => {
+      let seen = false;
+      try {
+        seen = sessionStorage.getItem("ip-header") === "1";
+        sessionStorage.setItem("ip-header", "1");
+      } catch {
+        /* storage unavailable */
+      }
+      if (seen) return;
+      const mm = gsap.matchMedia();
+      mm.add(MM_FULL, () => {
+        gsap.from("[data-header]", { y: -24, autoAlpha: 0, duration: 0.7, ease: "power3.out" });
+      });
+    },
+    { scope: root },
+  );
 
   return (
-    <div className="md:pl-60">
-      <Sidebar pathname={pathname} />
-      <header className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-border bg-bg/70 px-4 py-3 backdrop-blur md:px-8">
-        <div className="md:hidden">
+    <div ref={root}>
+      <header data-header className="sticky top-0 z-30 px-[16px] pt-[16px] md:px-[36px]">
+        <div className="mx-auto grid max-w-[1344px] grid-cols-[1fr_auto] items-center gap-3 md:grid-cols-[1fr_auto_1fr]">
           <Logo />
+          <TopNav pathname={pathname} />
+          <div className="flex justify-end">
+            {landing ? (
+              <Link href="/dashboard" className="btn btn-primary">
+                Open dashboard
+              </Link>
+            ) : (
+              <StatusCluster />
+            )}
+          </div>
         </div>
-        <span className="hidden font-mono text-xs uppercase tracking-widest text-text-faint md:block">
-          Command Center
-        </span>
-        <StatusCluster />
       </header>
-      <main id="main" className="mx-auto max-w-[1440px] px-4 py-8 pb-24 md:px-8 md:pb-10">
+      <main
+        id="main"
+        className={`mx-auto max-w-[1344px] px-[16px] md:px-[36px] ${
+          landing ? "" : "pb-[112px] pt-[45px] md:pb-[22.5px]"
+        }`}
+      >
         {children}
       </main>
       <Footer />

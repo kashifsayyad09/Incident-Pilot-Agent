@@ -40,8 +40,12 @@ export default function SceneBackground() {
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-bg">
       <div className="absolute inset-0 backdrop-grid" />
-      {webgl && !lost && <Scene3D animate={!reduced} mobile={mobile} onContextLost={() => setLost(true)} />}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,#060b16_100%)]" />
+      {webgl && !lost && (
+        <div className="absolute inset-0 opacity-60">
+          <Scene3D animate={!reduced} mobile={mobile} onContextLost={() => setLost(true)} />
+        </div>
+      )}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,#f2efea_100%)]" />
     </div>
   );
 }

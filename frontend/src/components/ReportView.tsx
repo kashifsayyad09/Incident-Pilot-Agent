@@ -21,7 +21,7 @@ function Ids({ ids }: { ids: string[] }) {
 
 function Section({ title, tone, children }: { title: string; tone?: string; children: React.ReactNode }) {
   return (
-    <section data-report-section className="rounded-card border border-border bg-surface-2/40 p-4">
+    <section data-report-section className="rounded-[22.5px] bg-surface-2 p-[22.5px]">
       <h3 className={`mb-2 font-semibold ${tone ?? ""}`}>{title}</h3>
       {children}
     </section>
@@ -61,21 +61,21 @@ export function ReportView({ report: r }: { report: IncidentReport }) {
       <div className="flex flex-wrap items-center gap-2">
         <ModeBadge mode={r.mode} />
         <span
-          className={`rounded-chip border px-2 py-0.5 font-mono text-[11px] ${
-            warn ? "border-warn/50 text-warn" : "border-ok/50 text-ok"
+          className={`rounded-chip px-2.5 py-1 text-xs font-semibold ${
+            warn ? "bg-amber text-ink" : "bg-sage text-ink"
           }`}
         >
           {warn ? "▲" : "✓"} {STATUS_LABEL[r.status]}
         </span>
-        <span className="rounded-chip border border-violet/50 px-2 py-0.5 font-mono text-[11px] text-violet">
+        <span className="rounded-chip bg-bedrock/15 px-2.5 py-1 text-xs font-semibold text-bedrock">
           AI-GENERATED · {r.generation.model_id}
         </span>
       </div>
-      <p role="note" className="rounded-card border border-border p-3 text-xs text-text-dim">
+      <p role="note" className="rounded-[15px] bg-surface-2 p-3 text-xs text-text-dim">
         {r.advisory_notice}
       </p>
 
-      <Section title="Summary" tone="text-violet">
+      <Section title="Summary" tone="text-bedrock">
         <p className="text-sm">{a.summary}</p>
         <p className="mt-2 text-xs text-text-faint">
           Generated {new Date(r.created_at).toLocaleString()} · {r.generation.region} ·{" "}
@@ -83,11 +83,11 @@ export function ReportView({ report: r }: { report: IncidentReport }) {
         </p>
       </Section>
 
-      <Section title="Decider 2B decision" tone="text-indigo">
+      <Section title="Decider 2B decision" tone="text-decider">
         {d ? (
           <div className="space-y-2 text-sm">
             <p>
-              Selected <span className="font-mono text-indigo">{d.selected}</span> ·{" "}
+              Selected <span className="font-mono text-decider">{d.selected}</span> ·{" "}
               {d.outcome.replace("_", " ")}
             </p>
             <ConfidenceMeter value={d.confidence} threshold={d.confidence_threshold} />
@@ -107,11 +107,11 @@ export function ReportView({ report: r }: { report: IncidentReport }) {
         )}
       </Section>
 
-      <Section title="Diagnostic tool" tone="text-cyan">
+      <Section title="Diagnostic tool" tone="text-accent-deep">
         {r.tool_run ? (
           <div className="space-y-2 text-sm">
             <p>
-              <span className="font-mono text-cyan">{r.tool_run.tool}</span> ·{" "}
+              <span className="font-mono text-accent-deep">{r.tool_run.tool}</span> ·{" "}
               {r.tool_run.backend === "simulation"
                 ? "simulation data, no AWS calls"
                 : "read-only AWS calls"}{" "}
@@ -153,7 +153,7 @@ export function ReportView({ report: r }: { report: IncidentReport }) {
           <ul className="space-y-2 text-sm">
             {a.hypotheses.map((h, i) => (
               <li key={i}>
-                <span className="mr-2 rounded-chip border border-border px-1.5 py-0.5 font-mono text-[10px] uppercase text-text-dim">
+                <span className="mr-2 rounded-chip bg-surface-2 px-2 py-1 font-mono text-xs text-text-dim">
                   {h.plausibility}
                 </span>
                 {h.statement}
@@ -172,7 +172,7 @@ export function ReportView({ report: r }: { report: IncidentReport }) {
           <ul className="list-disc space-y-1 pl-5 text-sm">
             {a.probable_root_causes.map((c, i) => (
               <li key={i}>
-                <span className="font-mono text-[11px] uppercase text-text-dim">({c.basis})</span>{" "}
+                <span className="font-mono text-xs text-text-dim">({c.basis})</span>{" "}
                 {c.description}
                 <Ids ids={c.evidence_ids} />
               </li>
@@ -189,8 +189,8 @@ export function ReportView({ report: r }: { report: IncidentReport }) {
             {a.recommended_actions.map((x, i) => (
               <li key={i}>
                 <span
-                  className={`mr-2 rounded-chip border px-1.5 py-0.5 font-mono text-[10px] uppercase ${
-                    x.kind === "read_only_check" ? "border-ok/50 text-ok" : "border-warn/50 text-warn"
+                  className={`mr-2 rounded-chip px-2.5 py-1 text-xs font-semibold ${
+                    x.kind === "read_only_check" ? "bg-sage text-ink" : "bg-amber text-ink"
                   }`}
                 >
                   {x.kind === "read_only_check" ? "read-only check" : "human-executed change"} · risk {x.risk}
@@ -221,7 +221,7 @@ export function ReportView({ report: r }: { report: IncidentReport }) {
         <ul className="space-y-1 text-sm">
           {r.evidence.items.map((e) => (
             <li key={e.id}>
-              <span className="mr-2 font-mono text-xs text-cyan">{e.id}</span>
+              <span className="mr-2 font-mono text-xs text-accent-deep">{e.id}</span>
               <span className="mr-2 font-mono text-[11px] text-text-faint">{e.source}</span>
               {e.text}
             </li>

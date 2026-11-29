@@ -1,5 +1,45 @@
 # Architecture
 
+```mermaid
+flowchart LR
+  B[Browser] --> N[nginx :8080]
+  N -->|/| F[Next.js frontend]
+  N -->|/api /health /docs| A[FastAPI backend]
+  A --> D["Decider 2B server<br/>(strands-decider serve)"]
+  A --> T["Diagnostic tools<br/>simulation or read-only Boto3"]
+  A --> G["Bedrock via Strands Agents SDK<br/>(no tools)"]
+  T -. read-only API calls .-> AWS[(AWS account)]
+  G --> BR[(Amazon Bedrock)]
+  A --> R[("Reports<br/>/data JSON")]
+```
+
+Investigation sequence:
+
+```mermaid
+sequenceDiagram
+  participant U as UI
+  participant A as Backend
+  participant D as Decider 2B
+  participant T as Diagnostic tool
+  participant M as Bedrock
+  U->>A: POST /api/v1/investigations
+  A->>A: load incident state (simulation or live)
+  A->>D: typed question + options + state
+  D-->>A: choice, probabilities, confidence
+  alt confidence >= threshold
+    A->>T: run selected read-only tool
+    T-->>A: findings (numbered evidence)
+  else below threshold or collect_more_evidence
+    A->>A: run no tool
+  end
+  A->>M: evidence E1..En (structured output)
+  M-->>A: analysis
+  A->>A: grounding check, save report
+  A-->>U: IncidentReport
+```
+
+Plain-text layout:
+
 ```
 Browser ──► nginx :8080 (single origin)
               ├─ /            ─► Next.js frontend :3000
